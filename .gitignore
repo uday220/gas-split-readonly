@@ -1,8 +1,7 @@
-# Keep local and personal data out of the repository. Publish only docs/index.html.
+# Personal data and local files stay on this computer.
 gas_tracker.db
 shared_config.json
 407.xlsx
 backups/
+.vscode/
 __pycache__/
-*.pyc
-gas_tracker_ledger_*.csv

@@ -24,9 +24,11 @@ SAVED = Path(__file__).resolve().parent / "docs" / "data.csv"
 TABS = {"+ Trip": 401988946, "+ Expense": 347838332, "+ Payment": 1601622802}
 REFRESH_MS = 60_000
 
-PAGE, CARD, LINE = "#f5f6f8", "#ffffff", "#e6e7eb"
-INK, MUTED, GOOD, OWE = "#191919", "#666666", "#006c10", "#b92626"
-BUTTON, FUEL, OTHER = "#1b64be", "#257de0", "#f47230"
+PAGE, CARD, LINE = "#101010", "#191919", "#303030"
+INK, MUTED, GOOD, OWE = "#efefef", "#9c9c9c", "#4cc75f", "#ff8a80"
+BUTTON = "#2370cd"
+# Same order as the month rows in the Sheet's Feed tab.
+TYPES = {"Fuel": "#338ced", "Tolls": "#e76624", "Food": "#00a888", "Parking": "#d28e05", "Other": "#e24d8b"}
 FONT = "Segoe UI"
 
 
@@ -67,6 +69,11 @@ class App(tk.Tk):
         self.scale = self.winfo_fpixels("1i") / 96
         self.geometry(f"{self.px(940)}x{self.px(700)}")
         self.minsize(self.px(820), self.px(640))
+        if sys.platform == "win32":
+            self.update_idletasks()
+            window = ctypes.windll.user32.GetParent(self.winfo_id())
+            dark = ctypes.c_int(1)
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(window, 20, ctypes.byref(dark), 4)  # Dark title bar.
         self.results: queue.Queue = queue.Queue()
         self.shown: list[list[str]] | None = None
         self.loading = False
@@ -78,7 +85,7 @@ class App(tk.Tk):
         tk.Label(title, text="Gas / Split", font=(FONT, 22, "bold"), fg=INK, bg=PAGE).pack(anchor="w")
         self.status = tk.Label(title, text="Loading...", font=(FONT, 10), fg=MUTED, bg=PAGE)
         self.status.pack(anchor="w")
-        self.button(top, "Open Sheet", f"{SHEET}/edit", CARD, INK).pack(side="right", padx=(8, 0))
+        self.button(top, "Open Sheet", f"{SHEET}/edit", LINE, INK).pack(side="right", padx=(8, 0))
         for text, tab in reversed(TABS.items()):
             self.button(top, text, f"{SHEET}/edit#gid={tab}", BUTTON, "#ffffff").pack(side="right", padx=(8, 0))
 
@@ -173,7 +180,10 @@ class App(tk.Tk):
     def draw_chart(self, parent: tk.Misc, months: list[list[str]]) -> None:
         legend = tk.Frame(parent, bg=CARD)
         legend.pack(anchor="w")
-        for name, color in (("Fuel", FUEL), ("Other costs", OTHER)):
+        costs = [[float(value or 0) for value in month[2:7]] for month in months]
+        for index, (name, color) in enumerate(TYPES.items()):
+            if not any(month[index] for month in costs):
+                continue
             tk.Frame(legend, bg=color, width=self.px(10), height=self.px(10)).pack(side="left", padx=(0, 5))
             tk.Label(legend, text=name, font=(FONT, 10), fg=MUTED, bg=CARD).pack(side="left", padx=(0, 14))
         canvas = tk.Canvas(parent, bg=CARD, highlightthickness=0, height=self.px(150))
@@ -183,17 +193,17 @@ class App(tk.Tk):
             canvas.delete("all")
             width, height = canvas.winfo_width(), canvas.winfo_height()
             floor, half = height - self.px(24), self.px(12)
-            top = max([1.0] + [float(m[2]) + float(m[3]) for m in months])
-            for index, (_, month, fuel, other, *_rest) in enumerate(months):
+            top = max([1.0] + [sum(month) for month in costs])
+            for index, month in enumerate(months):
                 x = width * (index + 0.5) / len(months)
                 y = floor
-                for value, color in ((float(fuel), FUEL), (float(other), OTHER)):
+                for value, color in zip(costs[index], TYPES.values()):
                     tall = value / top * (floor - self.px(24))
                     if tall > 0:
                         canvas.create_rectangle(x - half, y - tall, x + half, y, fill=color, width=0)
                         y -= tall + 2
-                canvas.create_text(x, y - self.px(9), text=f"${float(fuel) + float(other):,.0f}", font=(FONT, 10, "bold"), fill=INK)
-                canvas.create_text(x, floor + self.px(13), text=f"{date.fromisoformat(month + '-01'):%b}", font=(FONT, 10), fill=MUTED)
+                canvas.create_text(x, y - self.px(9), text=f"${sum(costs[index]):,.0f}", font=(FONT, 10, "bold"), fill=INK)
+                canvas.create_text(x, floor + self.px(13), text=f"{date.fromisoformat(month[1] + '-01'):%b}", font=(FONT, 10), fill=MUTED)
             canvas.create_line(0, floor, width, floor, fill=LINE)
 
         canvas.bind("<Configure>", paint)

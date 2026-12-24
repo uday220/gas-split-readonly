@@ -5,3 +5,4 @@ shared_config.json
 backups/
 .vscode/
 __pycache__/
+catch-up*.csv

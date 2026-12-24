@@ -2,8 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gas / Split</title>
 <style>
-:root { color-scheme: light; --page:#f5f6f8; --card:#ffffff; --ink:#191919; --muted:#666666; --line:#e6e7eb; --fuel:#257de0; --other:#f47230; --button:#1b64be; --good:#006c10; --owe:#b92626 }
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#101010; --card:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#303030; --fuel:#338ced; --other:#e76624; --button:#2370cd; --good:#4cc75f; --owe:#ff8a80 } }
+:root { color-scheme: dark; --page:#101010; --card:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#303030; --fuel:#338ced; --tolls:#e76624; --food:#00a888; --parking:#d28e05; --other:#e24d8b; --button:#2370cd; --good:#4cc75f; --owe:#ff8a80 }
 * { box-sizing:border-box }
 body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif }
 main { max-width:880px; margin:0 auto; padding:32px 20px 56px }
@@ -19,7 +18,7 @@ h2 { margin:0 0 14px; font-size:17px }
 .good { color:var(--good) } .owe { color:var(--owe) }
 section { margin-top:14px }
 #settle p { margin:0; font-size:20px; font-weight:600 } #settle p + p { margin-top:6px }
-.legend { display:flex; gap:18px; color:var(--muted); font-size:14px; margin-bottom:8px } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px }
+.legend { display:flex; flex-wrap:wrap; gap:18px; color:var(--muted); font-size:14px; margin-bottom:8px } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px }
 #chart { display:flex; gap:8px; align-items:flex-end; border-bottom:1px solid var(--line) }
 .month { flex:1; min-width:0; background:none; border:0; padding:0; color:inherit; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:210px; cursor:default }
 .month:hover .bar, .month:focus-visible .bar { filter:brightness(1.12) }
@@ -39,7 +38,7 @@ li time { flex:0 0 56px; color:var(--muted); font-size:14px } li .what { flex:1;
 <div id="content" hidden>
 <div id="people"></div>
 <section class="card"><h2>Settle up</h2><div id="settle"></div></section>
-<section class="card"><h2>Spending by month</h2><div class="legend"><span><i style="background:var(--fuel)"></i>Fuel</span><span><i style="background:var(--other)"></i>Other costs</span></div><div id="chart"></div><div id="months" aria-hidden="true"></div><p id="detail" role="status"></p></section>
+<section class="card"><h2>Spending by month</h2><div class="legend" id="legend"></div><div id="chart"></div><div id="months" aria-hidden="true"></div><p id="detail" role="status"></p></section>
 <section class="card"><h2>Latest</h2><ul id="entries"></ul><button id="more" type="button">Show all</button></section>
 </div>
 </main>
@@ -48,6 +47,7 @@ const LIVE = "https://docs.google.com/spreadsheets/d/1sXEm_B6vRTfb1-TdgJNWcDKyUY
 const $ = (id) => document.getElementById(id);
 const money = (n) => "$" + Math.abs(n).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const day = (iso, options) => new Date(iso + "T12:00:00").toLocaleDateString("en-CA", options);
+const TYPES = ["Fuel", "Tolls", "Food", "Parking", "Other"]; // Same order as the month rows in the Feed tab.
 let shown = "", showAll = false, isSaved = false;
 
 // Ledger text is always added as text, never as HTML.
@@ -71,9 +71,9 @@ function parseCsv(text) {
 
 function drawEntries(entries) {
   const list = showAll ? entries : entries.slice(0, 8);
-  $("entries").replaceChildren(...list.map(([kind, date, label, payer, amount, who]) =>
+  $("entries").replaceChildren(...list.map(([kind, date, label, payer, amount, who, type]) =>
     el("li", "", el("time", "", day(date, { month: "short", day: "numeric" })),
-      el("div", "what", label, ...(kind === "payment" ? [] : [el("small", "", payer + " paid, shared by " + who)])),
+      el("div", "what", label, ...(kind === "payment" ? [] : [el("small", "", (kind === "expense" ? type + ", " : "") + payer + " paid, shared by " + who)])),
       el("b", "", amount ? money(+amount) : "No price yet"))));
   $("more").hidden = showAll || entries.length <= 8;
   $("more").onclick = () => { showAll = true; drawEntries(entries); };
@@ -87,18 +87,26 @@ function draw(rows) {
   }));
   $("settle").replaceChildren(...of("settle").map((r) => el("p", "", r[1])));
   const months = of("month").slice(0, 6).reverse();
-  const top = Math.max(1, ...months.map((m) => +m[2] + +m[3]));
-  $("chart").replaceChildren(...months.map(([, month, fuel, other]) => {
-    const name = day(month + "-01", { month: "long", year: "numeric" });
-    const words = name + ": " + money(+fuel) + " fuel, " + money(+other) + " other costs";
+  const costs = (m) => TYPES.map((type, i) => [type, +m[i + 2] || 0]);
+  const total = (m) => costs(m).reduce((sum, [, value]) => sum + value, 0);
+  const top = Math.max(1, ...months.map(total));
+  const color = (type) => "background:var(--" + type.toLowerCase() + ")";
+  $("legend").replaceChildren(...TYPES.filter((type, i) => months.some((m) => +m[i + 2])).map((type) => {
+    const swatch = el("i");
+    swatch.style.cssText = color(type);
+    return el("span", "", swatch, type);
+  }));
+  $("chart").replaceChildren(...months.map((m) => {
+    const name = day(m[1] + "-01", { month: "long", year: "numeric" });
+    const words = name + ": " + costs(m).filter((c) => c[1]).map(([type, value]) => type + " " + money(value)).join(", ");
     const bar = el("div", "bar");
-    [[+other, "--other"], [+fuel, "--fuel"]].forEach(([value, color]) => {
+    costs(m).reverse().forEach(([type, value]) => {
       if (!value) return;
       const part = el("div");
-      part.style.cssText = "height:" + (value / top) * 170 + "px;background:var(" + color + ")";
+      part.style.cssText = "height:" + (value / top) * 170 + "px;" + color(type);
       bar.append(part);
     });
-    const button = el("button", "month", el("span", "total", "$" + Math.round(+fuel + +other)), bar);
+    const button = el("button", "month", el("span", "total", "$" + Math.round(total(m))), bar);
     button.type = "button";
     button.setAttribute("aria-label", words);
     button.onmouseenter = button.onfocus = button.onclick = () => { $("detail").textContent = words; };

@@ -13,42 +13,44 @@ h2 { margin:0 0 14px; font-size:17px }
 .button { background:var(--button); color:#fff; font-weight:600; text-decoration:none; padding:11px 18px; border-radius:10px }
 .button:hover { filter:brightness(1.1) } :focus-visible { outline:3px solid var(--fuel); outline-offset:2px }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px }
-#people { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px }
+nav { display:flex; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px; margin-bottom:14px }
+nav a { flex:1; text-align:center; color:var(--muted); text-decoration:none; font-weight:600; padding:9px 6px; border-radius:9px } nav a:hover { color:var(--ink) } nav a[aria-current] { background:var(--line); color:var(--ink) }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px } .chips a { color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:8px 16px } .chips a:hover { background:var(--card) } .chips a[aria-current] { background:var(--button); border-color:var(--button); color:#fff; font-weight:600 }
+.people { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px } a.card { display:block; color:inherit; text-decoration:none } a.card:hover { border-color:var(--muted) }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line) } .stats span { display:block; color:var(--muted); font-size:14px } .stats b { font-size:18px; font-variant-numeric:tabular-nums }
+.rows { display:grid; gap:4px } .row { display:grid; grid-template-columns:84px 1fr 92px; gap:12px; align-items:center; color:inherit; text-decoration:none; padding:6px 0 } a.row:hover .label { text-decoration:underline } .row .track { height:14px } .row .fill { height:100%; min-width:2px; border-radius:0 4px 4px 0 } .row b { text-align:right; font-variant-numeric:tabular-nums }
+.hint { margin:-8px 0 8px; color:var(--muted); font-size:14px }
 .name { font-weight:600 } .amount { font-size:34px; font-weight:700; line-height:1.25; letter-spacing:-.02em; font-variant-numeric:tabular-nums } .state { color:var(--muted) }
 .good { color:var(--good) } .owe { color:var(--owe) }
 section { margin-top:14px }
-#settle p { margin:0; font-size:20px; font-weight:600 } #settle p + p { margin-top:6px }
+.settle { margin:0; font-size:20px; font-weight:600 } .settle + .settle { margin-top:6px }
 .legend { display:flex; flex-wrap:wrap; gap:18px; color:var(--muted); font-size:14px; margin-bottom:8px } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px }
-#chart { display:flex; gap:8px; align-items:flex-end; border-bottom:1px solid var(--line) }
+.chart { display:flex; gap:8px; align-items:flex-end; border-bottom:1px solid var(--line) }
 .month { flex:1; min-width:0; background:none; border:0; padding:0; color:inherit; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:210px; cursor:default }
 .month:hover .bar, .month:focus-visible .bar { filter:brightness(1.12) }
 .total { font-size:14px; font-weight:600; margin-bottom:4px; font-variant-numeric:tabular-nums }
 .bar { width:24px; display:flex; flex-direction:column; gap:2px } .bar div:first-child { border-radius:4px 4px 0 0 }
-#months { display:flex; gap:8px; color:var(--muted); font-size:14px } #months span { flex:1; text-align:center; padding-top:6px }
-#detail { min-height:22px; margin:10px 0 0; color:var(--muted); font-size:14px }
+.months { display:flex; gap:8px; color:var(--muted); font-size:14px } .months span { flex:1; text-align:center; padding-top:6px }
+.detail { min-height:22px; margin:10px 0 0; color:var(--muted); font-size:14px }
 ul { list-style:none; margin:0; padding:0 } li { display:flex; gap:14px; align-items:baseline; padding:11px 0; border-top:1px solid var(--line) } li:first-child { border-top:0 }
 li time { flex:0 0 56px; color:var(--muted); font-size:14px } li .what { flex:1; min-width:0; overflow-wrap:anywhere } li small { display:block; color:var(--muted); font-size:14px } li b { font-variant-numeric:tabular-nums }
-#more { margin-top:8px; width:100%; background:none; border:1px solid var(--line); border-radius:10px; padding:11px; color:var(--ink); font:inherit; font-weight:600; cursor:pointer }
-@media (max-width:640px) { main { padding:24px 16px 40px } #people { gap:10px } #people .card { display:grid; grid-template-columns:1fr auto; padding:14px 16px } #people .amount { grid-row:1 / 3; grid-column:2; align-self:center; font-size:28px } .button { width:100%; text-align:center } }
+.more { margin-top:8px; width:100%; background:none; border:1px solid var(--line); border-radius:10px; padding:11px; color:var(--ink); font:inherit; font-weight:600; cursor:pointer }
+@media (max-width:640px) { main { padding:24px 16px 40px } .people { gap:10px } .people .card { display:grid; grid-template-columns:1fr auto; padding:14px 16px } .people .amount { grid-row:1 / 3; grid-column:2; align-self:center; font-size:28px } .button { width:100%; text-align:center } .row { grid-template-columns:70px 1fr 84px } }
 [hidden] { display:none !important }
 </style></head>
 <body><main>
 <header><div><h1>Gas / Split</h1><p id="status" role="status">Loading&hellip;</p></div>
 <a class="button" href="https://docs.google.com/spreadsheets/d/1sXEm_B6vRTfb1-TdgJNWcDKyUYDfftK_bTD_5PJHnYI/preview" target="_blank" rel="noopener">View the Google Sheet</a></header>
-<div id="content" hidden>
-<div id="people"></div>
-<section class="card"><h2>Settle up</h2><div id="settle"></div></section>
-<section class="card"><h2>Spending by month</h2><div class="legend" id="legend"></div><div id="chart"></div><div id="months" aria-hidden="true"></div><p id="detail" role="status"></p></section>
-<section class="card"><h2>Latest</h2><ul id="entries"></ul><button id="more" type="button">Show all</button></section>
-</div>
+<nav aria-label="Views"><a href="#overview">Overview</a><a href="#person">By person</a><a href="#type">By type</a></nav>
+<div id="view"></div>
 </main>
 <script>
 const LIVE = "https://docs.google.com/spreadsheets/d/1sXEm_B6vRTfb1-TdgJNWcDKyUYDfftK_bTD_5PJHnYI/gviz/tq?tqx=out:csv&headers=0&sheet=Feed";
 const $ = (id) => document.getElementById(id);
 const money = (n) => "$" + Math.abs(n).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const day = (iso, options) => new Date(iso + "T12:00:00").toLocaleDateString("en-CA", options);
-const TYPES = ["Fuel", "Tolls", "Food", "Parking", "Other", "Oil"]; // Same order as the month rows in the Feed tab.
-let shown = "", showAll = false, isSaved = false;
+const TYPES = ["Fuel", "Tolls", "Food", "Parking", "Other", "Oil"];
+let shown = "", ledger = null, isSaved = false;
 
 // Ledger text is always added as text, never as HTML.
 function el(tag, className, ...children) {
@@ -69,61 +71,209 @@ function parseCsv(text) {
   return rows;
 }
 
-function drawEntries(entries) {
-  const list = showAll ? entries : entries.slice(0, 8);
-  $("entries").replaceChildren(...list.map(([kind, date, label, payer, amount, who, type]) =>
-    el("li", "", el("time", "", day(date, { month: "short", day: "numeric" })),
-      el("div", "what", label, ...(kind === "payment" ? [] : [el("small", "", (kind === "expense" ? type + ", " : "") + payer + " paid, shared by " + who)])),
-      el("b", "", amount ? money(+amount) : "No price yet"))));
-  $("more").hidden = showAll || entries.length <= 8;
-  $("more").onclick = () => { showAll = true; drawEntries(entries); };
+const color = (type) => "background:var(--" + type.toLowerCase() + ")";
+const sum = (list, pick) => list.reduce((total, item) => total + pick(item), 0);
+const dollars = (cents) => money(cents / 100);
+const link = (view, name) => "#" + view + "/" + encodeURIComponent(name);
+
+// The Sheet's rule: split to the cent, and leftover cents go to people other than the payer first.
+function split(cents, who, payer) {
+  const order = who.filter((p) => p !== payer).concat(who.filter((p) => p === payer));
+  const base = Math.floor(cents / order.length), extra = cents % order.length;
+  return Object.fromEntries(order.map((p, i) => [p, base + (i < extra ? 1 : 0)]));
 }
 
-function draw(rows) {
+function readRows(rows) {
   const of = (kind) => rows.filter((r) => r[0] === kind);
-  $("people").replaceChildren(...of("person").map(([, name, value]) => {
-    const n = +value, tone = n > 0 ? "good" : n < 0 ? "owe" : "";
-    return el("div", "card", el("div", "name", name), el("div", "amount " + tone, money(n)), el("div", "state", n > 0 ? "gets back" : n < 0 ? "owes" : "settled up"));
+  const cents = (text) => Math.round(+text * 100) || 0;
+  const entries = rows.filter((r) => ["trip", "expense", "payment"].includes(r[0])).map(([kind, date, label, payer, amount, who, category, oil]) => {
+    const entry = { kind, date, label, payer, priced: amount !== "", cents: cents(amount), who: who.split(",").map((p) => p.trim()).filter(Boolean), types: {}, shares: {} };
+    if (kind === "payment" || !entry.priced || !entry.who.length) return entry;
+    if (kind === "trip") {
+      entry.types.Fuel = entry.cents - cents(oil);
+      if (cents(oil)) entry.types.Oil = cents(oil);
+    } else {
+      const name = category === "Toll" ? "Tolls" : category;
+      entry.types[TYPES.includes(name) && name !== "Fuel" && name !== "Oil" ? name : "Other"] = entry.cents;
+    }
+    // Shares per type add up to each person's share of the whole entry.
+    const whole = split(entry.cents, entry.who, payer);
+    const oilShares = split(entry.types.Oil || 0, entry.who, payer);
+    entry.who.forEach((p) => {
+      entry.shares[p] = Object.fromEntries(Object.keys(entry.types).map((type) => [type, type === "Oil" ? oilShares[p] : type === "Fuel" ? whole[p] - oilShares[p] : whole[p]]));
+    });
+    return entry;
+  });
+  return { people: of("person").map((r) => ({ name: r[1], cents: cents(r[2]) })), settle: of("settle").map((r) => r[1]), entries };
+}
+
+const shareOf = (entry, person) => sum(Object.values(entry.shares[person] || {}), (c) => c);
+function effectOn(entry, person) {
+  if (entry.kind === "payment") return entry.payer === person ? entry.cents : entry.who[0] === person ? -entry.cents : 0;
+  return entry.priced ? (entry.payer === person ? entry.cents : 0) - shareOf(entry, person) : 0;
+}
+
+function section(title, ...children) { return el("section", "card", el("h2", "", title), ...children); }
+
+function balanceCard(person, asLink) {
+  const n = person.cents;
+  const card = el(asLink ? "a" : "div", "card", el("div", "name", person.name), el("div", "amount " + (n > 0 ? "good" : n < 0 ? "owe" : ""), dollars(n)), el("div", "state", n > 0 ? "gets back" : n < 0 ? "owes" : "settled up"));
+  if (asLink) card.href = link("person", person.name);
+  return card;
+}
+
+function chips(view, names, current) {
+  const list = el("div", "chips", ...names.map((name) => {
+    const chip = el("a", "", name);
+    chip.href = link(view, name);
+    if (name === current) chip.setAttribute("aria-current", "true");
+    return chip;
   }));
-  $("settle").replaceChildren(...of("settle").map((r) => el("p", "", r[1])));
-  const months = of("month").slice(0, 6).reverse();
-  const costs = (m) => TYPES.map((type, i) => [type, +m[i + 2] || 0]);
-  const total = (m) => costs(m).reduce((sum, [, value]) => sum + value, 0);
-  const top = Math.max(1, ...months.map(total));
-  const color = (type) => "background:var(--" + type.toLowerCase() + ")";
-  $("legend").replaceChildren(...TYPES.filter((type, i) => months.some((m) => +m[i + 2])).map((type) => {
+  return list;
+}
+
+function stats(...pairs) { return el("div", "stats", ...pairs.map(([label, cents]) => el("div", "", el("span", "", label), el("b", "", dollars(cents))))); }
+
+function bars(items) {
+  const top = Math.max(1, ...items.map((i) => i.cents));
+  return el("div", "rows", ...items.map((item) => {
+    const fill = el("div", item.cents ? "fill" : "");
+    fill.style.cssText = "width:" + (item.cents / top) * 100 + "%;" + color(item.type);
+    const row = el("a", "row", el("span", "label", item.name), el("div", "track", fill), el("b", "", dollars(item.cents)));
+    row.href = item.href;
+    return row;
+  }));
+}
+
+// `amounts` gives an entry's cents per type for whatever the chart is about.
+function monthChart(amounts) {
+  const months = {};
+  ledger.entries.forEach((entry) => Object.entries(amounts(entry)).forEach(([type, cents]) => {
+    const month = months[entry.date.slice(0, 7)] = months[entry.date.slice(0, 7)] || {};
+    month[type] = (month[type] || 0) + cents;
+  }));
+  const shownMonths = Object.keys(months).sort().slice(-6);
+  const total = (m) => sum(Object.values(months[m]), (c) => c);
+  const used = TYPES.filter((type) => shownMonths.some((m) => months[m][type]));
+  const top = Math.max(1, ...shownMonths.map(total));
+  const detail = el("p", "detail", "Point at or tap a month for details.");
+  detail.setAttribute("role", "status");
+  const chart = el("div", "chart", ...shownMonths.map((m) => {
+    const parts = used.filter((type) => months[m][type]);
+    const words = day(m + "-01", { month: "long", year: "numeric" }) + ": " + parts.map((type) => type + " " + dollars(months[m][type])).join(", ");
+    const bar = el("div", "bar", ...parts.slice().reverse().map((type) => {
+      const part = el("div");
+      part.style.cssText = "height:" + (months[m][type] / top) * 170 + "px;" + color(type);
+      return part;
+    }));
+    const button = el("button", "month", el("span", "total", "$" + Math.round(total(m) / 100)), bar);
+    button.type = "button";
+    button.setAttribute("aria-label", words);
+    button.onmouseenter = button.onfocus = button.onclick = () => { detail.textContent = words; };
+    return button;
+  }));
+  const names = el("div", "months", ...shownMonths.map((m) => el("span", "", day(m + "-01", { month: "short" }))));
+  names.setAttribute("aria-hidden", "true");
+  const legend = el("div", "legend", ...used.map((type) => {
     const swatch = el("i");
     swatch.style.cssText = color(type);
     return el("span", "", swatch, type);
   }));
-  $("chart").replaceChildren(...months.map((m) => {
-    const name = day(m[1] + "-01", { month: "long", year: "numeric" });
-    const words = name + ": " + costs(m).filter((c) => c[1]).map(([type, value]) => type + " " + money(value)).join(", ");
-    const bar = el("div", "bar");
-    costs(m).reverse().forEach(([type, value]) => {
-      if (!value) return;
-      const part = el("div");
-      part.style.cssText = "height:" + (value / top) * 170 + "px;" + color(type);
-      bar.append(part);
-    });
-    const button = el("button", "month", el("span", "total", "$" + Math.round(total(m))), bar);
-    button.type = "button";
-    button.setAttribute("aria-label", words);
-    button.onmouseenter = button.onfocus = button.onclick = () => { $("detail").textContent = words; };
-    return button;
-  }));
-  $("months").replaceChildren(...months.map((m) => el("span", "", day(m[1] + "-01", { month: "short" }))));
-  $("detail").textContent = "Point at or tap a month for details.";
-  drawEntries(rows.filter((r) => ["trip", "expense", "payment"].includes(r[0])));
-  $("content").hidden = false;
+  return [...(used.length > 1 ? [legend] : []), chart, names, detail];
 }
+
+function entryList(entries, amount) {
+  const list = el("ul");
+  const more = el("button", "more", "Show all " + entries.length);
+  more.type = "button";
+  const fill = (some) => list.replaceChildren(...some.map((entry) => {
+    const value = entry.priced || entry.kind === "payment" ? amount(entry) : el("b", "", "No price yet");
+    const whole = dollars(entry.cents);
+    const about = entry.kind === "payment" ? [] : [el("small", "", (entry.priced && value.textContent !== whole ? whole + " total, " : "") + entry.payer + " paid, shared by " + entry.who.join(", "))];
+    return el("li", "", el("time", "", day(entry.date, { month: "short", day: "numeric" })), el("div", "what", entry.label, ...about), value);
+  }));
+  more.onclick = () => { fill(entries); more.remove(); };
+  fill(entries.slice(0, 8));
+  return entries.length > 8 ? [list, more] : [list];
+}
+
+const typeTotal = (type) => sum(ledger.entries, (e) => e.types[type] || 0);
+
+function overview() {
+  return [
+    el("div", "people", ...ledger.people.map((p) => balanceCard(p, true))),
+    section("Settle up", ...ledger.settle.map((text) => el("p", "settle", text))),
+    section("Spending by month", ...monthChart((e) => e.types)),
+    section("Latest", ...entryList(ledger.entries, (e) => el("b", "", dollars(e.cents)))),
+  ];
+}
+
+function personView(name) {
+  const names = ledger.people.map((p) => p.name);
+  const person = ledger.people.find((p) => p.name === name) || ledger.people[0];
+  const mine = ledger.entries.filter((e) => e.payer === person.name || e.who.includes(person.name));
+  const payments = mine.filter((e) => e.kind === "payment"), costs = mine.filter((e) => e.kind !== "payment");
+  const card = balanceCard(person, false);
+  card.append(stats(
+    ["Paid upfront", sum(costs, (e) => e.payer === person.name ? e.cents : 0)],
+    ["Own share of costs", sum(costs, (e) => shareOf(e, person.name))],
+    ["Payments sent", sum(payments, (e) => e.payer === person.name ? e.cents : 0)],
+    ["Payments received", sum(payments, (e) => e.payer === person.name ? 0 : e.cents)]));
+  const settle = ledger.settle.filter((text) => text.startsWith(person.name + " pays ") || text.includes(" pays " + person.name + " "));
+  const byType = TYPES.map((type) => ({ name: type, type, href: link("type", type), cents: sum(costs, (e) => (e.shares[person.name] || {})[type] || 0) })).filter((i) => i.cents);
+  return [
+    chips("person", names, person.name), card,
+    ...(settle.length ? [section("Settle up", ...settle.map((text) => el("p", "settle", text)))] : []),
+    section(person.name + "'s share by type", bars(byType)),
+    section(person.name + "'s share by month", ...monthChart((e) => e.shares[person.name] || {})),
+    section("Entries", el("p", "hint", "How each one changed " + person.name + "'s balance."), ...entryList(mine, (e) => {
+      const n = effectOn(e, person.name);
+      return el("b", n > 0 ? "good" : n < 0 ? "owe" : "", (n > 0 ? "+" : n < 0 ? "\u2212" : "") + dollars(n));
+    })),
+  ];
+}
+
+function typeView(name) {
+  const used = TYPES.filter((type) => typeTotal(type));
+  const type = used.includes(name) ? name : used[0];
+  if (!type) return [el("p", "", "No costs yet.")];
+  const entries = ledger.entries.filter((e) => e.types[type]);
+  const total = typeTotal(type), all = sum(used, typeTotal);
+  const card = el("div", "card", el("div", "name", type), el("div", "amount", dollars(total)), el("div", "state", Math.round((total / all) * 100) + "% of all spending, " + entries.length + (entries.length === 1 ? " entry" : " entries")));
+  const perPerson = (pick) => ledger.people.map((p) => ({ name: p.name, type, href: link("person", p.name), cents: sum(entries, (e) => pick(e, p.name)) }));
+  return [
+    chips("type", used, type), card,
+    section("Each person's share", bars(perPerson((e, p) => (e.shares[p] || {})[type] || 0))),
+    section("Who paid upfront", bars(perPerson((e, p) => e.payer === p ? e.types[type] : 0))),
+    section(type + " by month", ...monthChart((e) => e.types[type] ? { [type]: e.types[type] } : {})),
+    section("Entries", ...entryList(entries, (e) => el("b", "", dollars(e.types[type])))),
+  ];
+}
+
+function render() {
+  if (!ledger) return;
+  const [view, raw = ""] = location.hash.slice(1).split("/");
+  let name = raw;
+  try { name = decodeURIComponent(raw); } catch (error) { /* A mistyped link falls back to the first name. */ }
+  const current = view === "person" || view === "type" ? view : "overview";
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.hash === "#" + current) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const chipHadFocus = document.activeElement.matches(".chips a");
+  $("view").replaceChildren(...(current === "person" ? personView(name) : current === "type" ? typeView(name) : overview()));
+  if (chipHadFocus) document.querySelector(".chips a[aria-current]")?.focus({ preventScroll: true });
+}
+window.addEventListener("hashchange", () => {
+  render();
+  if (scrollY > $("view").offsetTop) scrollTo(0, 0);
+});
 
 async function read(url) {
   const response = await fetch(url, { cache: "no-store" });
   const text = await response.text();
   const rows = parseCsv(text);
   if (!response.ok || !rows.some((r) => r[0] === "person")) throw new Error("No ledger data");
-  if (text !== shown) { draw(rows); shown = text; }
+  if (text !== shown) { ledger = readRows(rows); render(); shown = text; }
   return rows;
 }
 

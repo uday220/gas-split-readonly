@@ -11,56 +11,56 @@ month,2026-07,167.87,50.00,108.45,0.00,30.85,0.00
 month,2026-06,107.55,73.04,0.00,0.00,0.00,0.00
 month,2026-05,148.41,0.00,88.52,0.00,0.00,0.00
 info,1223.85,0,0
-expense,2026-12-19,Movie Ticket,Uday,52.50,Gurpreet,Other
-trip,2026-09-30,110 km drive,Uday,18.12,"Uday, Gurpreet",Fuel
-trip,2026-09-24,110 km drive,Uday,18.12,"Uday, Gurpreet",Fuel
-trip,2026-09-22,112 km drive,Uday,18.45,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-09-17,110 km drive,Uday,17.86,"Uday, Gurpreet",Fuel
-trip,2026-09-15,112 km drive,Uday,18.18,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-09-11,55 km drive,Uday,8.93,"Abdul, Uday",Fuel
-trip,2026-09-09,110 km drive,Uday,17.86,"Uday, Gurpreet",Fuel
-trip,2026-09-08,112 km drive,Uday,19.10,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-09-01,110 km drive,Uday,18.76,"Uday, Gurpreet",Fuel
-expense,2026-09-01,407 Monthly,Uday,50.00,"Abdul, Uday, Gurpreet",Toll
-payment,2026-08-31,Abdul paid Uday,Abdul,50.44,Uday,Payment
-payment,2026-08-29,Gurpreet paid Uday,Gurpreet,86.47,Uday,Payment
-trip,2026-08-27,112 km drive,Uday,17.91,"Uday, Gurpreet",Fuel
-trip,2026-08-26,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-08-25,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-08-19,110 km drive,Uday,17.59,"Uday, Gurpreet",Fuel
-trip,2026-08-18,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-08-12,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-08-11,112 km drive,Uday,17.07,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-08-05,112 km drive,Uday,17.07,"Abdul, Uday, Gurpreet",Fuel
-expense,2026-08-01,407 Monthly,Uday,50.00,"Abdul, Uday, Gurpreet",Toll
-payment,2026-08-01,Gurpreet paid Uday,Gurpreet,90.66,Uday,Payment
-trip,2026-07-29,110 km drive,Uday,16.77,"Uday, Gurpreet",Fuel
-trip,2026-07-28,110 km drive,Uday,16.77,"Uday, Gurpreet",Fuel
-expense,2026-07-26,Movie Ticket,Uday,30.85,Gurpreet,Other
-trip,2026-07-23,112 km drive,Uday,18.00,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-07-22,112 km drive,Uday,18.00,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-07-21,112 km drive,Uday,18.00,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-07-15,112 km drive,Uday,12.77,"Uday, Gurpreet",Fuel
-trip,2026-07-14,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-07-09,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-07-08,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-07-07,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel
-expense,2026-07-07,Shinta,Abdul,108.45,"Abdul, Uday, Gurpreet",Food
-expense,2026-07-01,407 Monthly,Uday,50.00,"Abdul, Uday, Gurpreet",Toll
-trip,2026-06-30,113 km drive,Gurpreet,13.61,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-06-24,113 km drive,Gurpreet,13.61,"Abdul, Uday, Gurpreet",Fuel
-trip,2026-06-23,113 km drive,Gurpreet,13.61,"Abdul, Uday, Gurpreet",Fuel
-expense,2026-06-18,407 toll (imported from spreadsheet),Uday,73.04,"Uday, Gurpreet",Toll
-trip,2026-06-17,102 km drive,Uday,14.13,"Uday, Gurpreet",Fuel
-trip,2026-06-16,128.6 km drive,Gurpreet,17.16,"Uday, Gurpreet",Fuel
-trip,2026-06-10,128.6 km drive,Gurpreet,17.46,"Uday, Gurpreet",Fuel
-trip,2026-06-09,128.6 km drive,Gurpreet,17.97,"Uday, Gurpreet",Fuel
-trip,2026-05-27,128.6 km drive,Gurpreet,17.97,"Uday, Gurpreet",Fuel
-trip,2026-05-26,128.6 km drive,Gurpreet,18.18,"Uday, Gurpreet",Fuel
-expense,2026-05-26,Food shared expense (imported from Cost Split),Uday,88.52,"Uday, Gurpreet",Food
-trip,2026-05-20,128.6 km drive,Gurpreet,18.78,"Uday, Gurpreet",Fuel
-trip,2026-05-19,128.6 km drive,Gurpreet,18.95,"Uday, Gurpreet",Fuel
-trip,2026-05-13,128.6 km drive,Gurpreet,19.60,"Uday, Gurpreet",Fuel
-trip,2026-05-12,128.6 km drive,Gurpreet,19.39,"Uday, Gurpreet",Fuel
-trip,2026-05-06,128.6 km drive,Gurpreet,17.87,"Uday, Gurpreet",Fuel
-trip,2026-05-05,128.6 km drive,Gurpreet,17.67,"Uday, Gurpreet",Fuel
+expense,2026-12-19,Movie Ticket,Uday,52.50,Gurpreet,Other,0.00
+trip,2026-09-30,110 km drive,Uday,18.12,"Uday, Gurpreet",Fuel,0.00
+trip,2026-09-24,110 km drive,Uday,18.12,"Uday, Gurpreet",Fuel,0.00
+trip,2026-09-22,112 km drive,Uday,18.45,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-09-17,110 km drive,Uday,17.86,"Uday, Gurpreet",Fuel,0.00
+trip,2026-09-15,112 km drive,Uday,18.18,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-09-11,55 km drive,Uday,8.93,"Abdul, Uday",Fuel,0.00
+trip,2026-09-09,110 km drive,Uday,17.86,"Uday, Gurpreet",Fuel,0.00
+trip,2026-09-08,112 km drive,Uday,19.10,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-09-01,110 km drive,Uday,18.76,"Uday, Gurpreet",Fuel,0.00
+expense,2026-09-01,407 Monthly,Uday,50.00,"Abdul, Uday, Gurpreet",Toll,0.00
+payment,2026-08-31,Abdul paid Uday,Abdul,50.44,Uday,Payment,0.00
+payment,2026-08-29,Gurpreet paid Uday,Gurpreet,86.47,Uday,Payment,0.00
+trip,2026-08-27,112 km drive,Uday,17.91,"Uday, Gurpreet",Fuel,0.00
+trip,2026-08-26,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-08-25,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-08-19,110 km drive,Uday,17.59,"Uday, Gurpreet",Fuel,0.00
+trip,2026-08-18,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-08-12,112 km drive,Uday,17.91,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-08-11,112 km drive,Uday,17.07,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-08-05,112 km drive,Uday,17.07,"Abdul, Uday, Gurpreet",Fuel,0.00
+expense,2026-08-01,407 Monthly,Uday,50.00,"Abdul, Uday, Gurpreet",Toll,0.00
+payment,2026-08-01,Gurpreet paid Uday,Gurpreet,90.66,Uday,Payment,0.00
+trip,2026-07-29,110 km drive,Uday,16.77,"Uday, Gurpreet",Fuel,0.00
+trip,2026-07-28,110 km drive,Uday,16.77,"Uday, Gurpreet",Fuel,0.00
+expense,2026-07-26,Movie Ticket,Uday,30.85,Gurpreet,Other,0.00
+trip,2026-07-23,112 km drive,Uday,18.00,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-07-22,112 km drive,Uday,18.00,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-07-21,112 km drive,Uday,18.00,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-07-15,112 km drive,Uday,12.77,"Uday, Gurpreet",Fuel,0.00
+trip,2026-07-14,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-07-09,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-07-08,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-07-07,112 km drive,Uday,16.89,"Abdul, Uday, Gurpreet",Fuel,0.00
+expense,2026-07-07,Shinta,Abdul,108.45,"Abdul, Uday, Gurpreet",Food,0.00
+expense,2026-07-01,407 Monthly,Uday,50.00,"Abdul, Uday, Gurpreet",Toll,0.00
+trip,2026-06-30,113 km drive,Gurpreet,13.61,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-06-24,113 km drive,Gurpreet,13.61,"Abdul, Uday, Gurpreet",Fuel,0.00
+trip,2026-06-23,113 km drive,Gurpreet,13.61,"Abdul, Uday, Gurpreet",Fuel,0.00
+expense,2026-06-18,407 toll (imported from spreadsheet),Uday,73.04,"Uday, Gurpreet",Toll,0.00
+trip,2026-06-17,102 km drive,Uday,14.13,"Uday, Gurpreet",Fuel,0.00
+trip,2026-06-16,128.6 km drive,Gurpreet,17.16,"Uday, Gurpreet",Fuel,0.00
+trip,2026-06-10,128.6 km drive,Gurpreet,17.46,"Uday, Gurpreet",Fuel,0.00
+trip,2026-06-09,128.6 km drive,Gurpreet,17.97,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-27,128.6 km drive,Gurpreet,17.97,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-26,128.6 km drive,Gurpreet,18.18,"Uday, Gurpreet",Fuel,0.00
+expense,2026-05-26,Food shared expense (imported from Cost Split),Uday,88.52,"Uday, Gurpreet",Food,0.00
+trip,2026-05-20,128.6 km drive,Gurpreet,18.78,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-19,128.6 km drive,Gurpreet,18.95,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-13,128.6 km drive,Gurpreet,19.60,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-12,128.6 km drive,Gurpreet,19.39,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-06,128.6 km drive,Gurpreet,17.87,"Uday, Gurpreet",Fuel,0.00
+trip,2026-05-05,128.6 km drive,Gurpreet,17.67,"Uday, Gurpreet",Fuel,0.00

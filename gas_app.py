@@ -28,7 +28,7 @@ PAGE, CARD, LINE = "#101010", "#191919", "#303030"
 INK, MUTED, GOOD, OWE = "#efefef", "#9c9c9c", "#4cc75f", "#ff8a80"
 BUTTON = "#2370cd"
 # Same order as the month rows in the Sheet's Feed tab.
-TYPES = {"Fuel": "#338ced", "Tolls": "#e76624", "Food": "#00a888", "Parking": "#d28e05", "Other": "#e24d8b"}
+TYPES = {"Fuel": "#338ced", "Tolls": "#e76624", "Food": "#00a888", "Parking": "#d28e05", "Other": "#e24d8b", "Oil": "#9887ef"}
 FONT = "Segoe UI"
 
 
@@ -180,7 +180,7 @@ class App(tk.Tk):
     def draw_chart(self, parent: tk.Misc, months: list[list[str]]) -> None:
         legend = tk.Frame(parent, bg=CARD)
         legend.pack(anchor="w")
-        costs = [[float(value or 0) for value in month[2:7]] for month in months]
+        costs = [[float(value or 0) for value in month[2:8]] for month in months]
         for index, (name, color) in enumerate(TYPES.items()):
             if not any(month[index] for month in costs):
                 continue

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gas / Split</title>
 <style>
-:root { color-scheme: dark; --page:#101010; --card:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#303030; --fuel:#338ced; --tolls:#e76624; --food:#00a888; --parking:#d28e05; --other:#e24d8b; --button:#2370cd; --good:#4cc75f; --owe:#ff8a80 }
+:root { color-scheme: dark; --page:#101010; --card:#191919; --ink:#efefef; --muted:#9c9c9c; --line:#303030; --fuel:#338ced; --tolls:#e76624; --food:#00a888; --parking:#d28e05; --other:#e24d8b; --oil:#9887ef; --button:#2370cd; --good:#4cc75f; --owe:#ff8a80 }
 * { box-sizing:border-box }
 body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif }
 main { max-width:880px; margin:0 auto; padding:32px 20px 56px }
@@ -47,7 +47,7 @@ const LIVE = "https://docs.google.com/spreadsheets/d/1sXEm_B6vRTfb1-TdgJNWcDKyUY
 const $ = (id) => document.getElementById(id);
 const money = (n) => "$" + Math.abs(n).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const day = (iso, options) => new Date(iso + "T12:00:00").toLocaleDateString("en-CA", options);
-const TYPES = ["Fuel", "Tolls", "Food", "Parking", "Other"]; // Same order as the month rows in the Feed tab.
+const TYPES = ["Fuel", "Tolls", "Food", "Parking", "Other", "Oil"]; // Same order as the month rows in the Feed tab.
 let shown = "", showAll = false, isSaved = false;
 
 // Ledger text is always added as text, never as HTML.

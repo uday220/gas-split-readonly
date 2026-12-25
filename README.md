@@ -15,6 +15,10 @@ The website and app read the Sheet every minute, so there is nothing to publish.
 
 If the **Check** column turns yellow, it says what is missing. A trip without a gas price is left out of the balances until you add one. People and each driver's usual fuel use are in the **Settings** tab, which holds up to five people.
 
+## Oil surcharge
+
+Trips from January 1, 2027 include an oil charge: distance x (oil change price / km between changes) for that driver's car. It is split like the gas. The rates are in the Sheet's **Settings** tab. To change one, add a new row with a new start date, so earlier trips keep their old rate. Do not also enter the oil change itself as an expense.
+
 ## Good to know
 
 - The website and app can only read the Sheet live while its sharing is **Anyone with the link: Viewer**. Otherwise they show the saved copy in `docs/data.csv`, labelled with its date.

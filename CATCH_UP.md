@@ -194,7 +194,7 @@ Run it on the newest database and newest ledger export. Older backups can be add
 python catch_up.py path/to/gas_tracker.db path/to/newest_ledger.csv
 ```
 
-**Check the first line it prints.** If it says SAVED COPY and you have a Google Sheets connector, read `Feed!A:G` from the Sheet, save it as `feed.csv` with the same columns and no header, and run again with `--feed feed.csv`. If you cannot read the Sheet, continue, but tell the person that newer Sheet entries were not checked.
+**Check the first line it prints.** If it says SAVED COPY and you have a Google Sheets connector, read `Feed!A:H` from the Sheet, save it as `feed.csv` with the same columns and no header, and run again with `--feed feed.csv`. If you cannot read the Sheet, continue, but tell the person that newer Sheet entries were not checked.
 
 Add entries from any other notes to the list by hand, with the same columns. Check them against the Sheet yourself.
 
@@ -202,6 +202,7 @@ Add entries from any other notes to the list by hand, with the same columns. Che
 
 - **NEW:** nothing similar is in the Sheet. Confirm that it really happened and was not deleted on purpose.
 - **CHECK:** the Sheet has something close. Show both versions. It may be the same entry with a different price, distance or date, or a separate entry on the same day. Add it only if it is separate. If it is the same entry and the details disagree, leave the Sheet alone and list the difference for Uday.
+- **Oil surcharge:** from January 1, 2027 the Sheet adds an oil charge to each trip, so the same trip can show as CHECK with a slightly higher cost there. If everything else matches, it is already in the Sheet. Do not add the charge yourself or enter it as an expense.
 - **Missing details:** ask for the gas price and fuel use where `reason` says so. If the price is unknown, leave it blank; the trip stays out of the balances until someone fills it in.
 - **Names** must match the Sheet's **Settings** tab exactly. Ask about any other name.
 

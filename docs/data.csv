@@ -1,15 +1,17 @@
 saved,2026-12-24
 person,Abdul,-39.72
-person,Uday,120.33
-person,Gurpreet,-80.61
+person,Uday,172.83
+person,Gurpreet,-133.11
 settle,Abdul pays Uday $39.72
-settle,Gurpreet pays Uday $80.61
+settle,Gurpreet pays Uday $133.11
+month,2026-12,0.00,0.00,0.00,0.00,52.50,0.00
 month,2026-09,155.38,50.00,0.00,0.00,0.00,0.00
 month,2026-08,141.28,50.00,0.00,0.00,0.00,0.00
 month,2026-07,167.87,50.00,108.45,0.00,30.85,0.00
 month,2026-06,107.55,73.04,0.00,0.00,0.00,0.00
 month,2026-05,148.41,0.00,88.52,0.00,0.00,0.00
-info,1171.35,0,0
+info,1223.85,0,0
+expense,2026-12-19,Movie Ticket,Uday,52.50,Gurpreet,Other
 trip,2026-09-30,110 km drive,Uday,18.12,"Uday, Gurpreet",Fuel
 trip,2026-09-24,110 km drive,Uday,18.12,"Uday, Gurpreet",Fuel
 trip,2026-09-22,112 km drive,Uday,18.45,"Abdul, Uday, Gurpreet",Fuel
